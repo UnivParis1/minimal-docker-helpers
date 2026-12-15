@@ -38,7 +38,7 @@ ro_vols="$ro_vols /run/systemd/journal/dev-log:/dev/log"
 
 run_suffix=""
 if [ $subdir != $default_subdir ]; then
-   run_suffix="--$subdir"
+   run_suffix="--"`echo $subdir | sed 's!/!--!g'`
 fi
 
     run_dir=$user_home/.run$run_suffix
