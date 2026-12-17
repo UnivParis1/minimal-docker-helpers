@@ -516,8 +516,10 @@ sub build {
             mkdir $cache_buster_dir;
         }
     }
-
-    my $opts = '--build-arg HOST_USER_UID=' . getpwnam(app_to_user($app));
+    my $opts = '';
+    if (my $host_user_uid = getpwnam(app_to_user($app))) {
+        $opts .= " --build-arg HOST_USER_UID=$host_user_uid";
+    }
     $opts .= " -f $app/runOnce.dockerfile" if $isRunOnce;
     if (my $absolute_Dockerfile = readlink("$app/Dockerfile")) {
         $opts .= " -f $app/$absolute_Dockerfile";
