@@ -336,6 +336,7 @@ sub check_image_updates {
         
         my ($repo, $tag) = split(":", $image);
         $repo = "library/$repo" if $repo !~ m!/!;
+        $tag ||= '';
         my ($new_digest) = `/opt/dockers/.helpers/get-image-info-from-docker.io-registry digest $repo $tag` =~ /(\S+)/;
 
         if (!$new_digest) {
